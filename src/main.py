@@ -1,17 +1,18 @@
 """Interface do sistema de cadastro de pessoas."""
 
+import os
+
 from .cadastro_pessoas import CadastroPessoas
 from .repositorio_pessoas_memoria import RepositorioPessoasMemoria
 from .repositorio_pessoas_mysql import RepositorioPessoasMySQL
 
-USAR_MYSQL = True
-
-
 def criar_repositorio():
     """Escolhe o armazenamento: MySQL (configurado pelo ambiente) ou memória."""
-    if USAR_MYSQL:
+    if os.environ.get("GQS_BACKEND", "mysql") == "mysql":
         return RepositorioPessoasMySQL.a_partir_do_ambiente()
-    return RepositorioPessoasMemoria()
+    if os.environ.get("GQS_BACKEND") == "memoria":
+        return RepositorioPessoasMemoria()
+    raise ValueError("GQS_BACKEND deve ser mysql ou memoria")
 
 
 def alterar_pessoa(cadastro):

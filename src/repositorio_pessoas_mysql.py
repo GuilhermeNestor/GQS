@@ -27,7 +27,7 @@ class RepositorioPessoasMySQL(RepositorioPessoas):
         """Lê a configuração das variáveis de ambiente."""
         return cls(
             host=os.environ.get("DB_HOST", "localhost"),
-            port=int(os.environ["DB_PORT"]),
+            port=int(os.environ.get("DB_PORT", "3307")),
             usuario=os.environ["DB_USER"],
             senha=os.environ["DB_PASSWORD"],
             banco=os.environ.get("DB_NAME", "cadastro"),
@@ -88,6 +88,7 @@ class RepositorioPessoasMySQL(RepositorioPessoas):
         return [self._para_pessoa(linha) for linha in self._consultar(sql)]
 
     def alterar(self, nome: str, nova_pessoa: Pessoa) -> bool:
-        sql = "UPDATE pessoa SET nome = %s, idade = %s, email = %s WHERE nome = %s"
+        sql = ("UPDATE pessoa SET nome = %s, idade = %s, email = %s "
+               "WHERE nome = %s ORDER BY id LIMIT 1")
         valores = (nova_pessoa.nome, nova_pessoa.idade, nova_pessoa.email, nome)
         return self._executar(sql, valores) > 0

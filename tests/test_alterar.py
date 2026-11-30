@@ -5,6 +5,7 @@ from src.repositorio_pessoas_memoria import RepositorioPessoasMemoria
 
 
 def test_alterar_por_repositorio_compartilhado():
+    """Confere que a edição também fica visível pelo repositório compartilhado."""
     repositorio = RepositorioPessoasMemoria()
     cadastro = CadastroPessoas(repositorio)
     cadastro.cadastrar("Ana", 20, "ana@example.com")
